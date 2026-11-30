@@ -117,13 +117,14 @@ const cityHubs = [
       <div class="grid md:grid-cols-2 gap-8">
         {
           cityHubs.map((city) => (
-            <a
-              href={city.link}
-              class="block rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow bg-white"
-            >
+            <div class="relative rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow bg-white">
               <div class="p-6">
                 <div class="flex items-center justify-between mb-3">
-                  <h3 class="text-2xl font-bold text-gray-900">{city.name}</h3>
+                  <h3 class="text-2xl font-bold text-gray-900">
+                    <a href={city.link} class="after:absolute after:inset-0">
+                      {city.name}
+                    </a>
+                  </h3>
                 </div>
                 <p class="mb-4 text-gray-600">{city.description}</p>
                 {city.subAreas.length > 0 && (
@@ -132,11 +133,20 @@ const cityHubs = [
                       Communities Served:
                     </p>
                     <div class="flex flex-wrap gap-2">
-                      {city.subAreas.map((area) => (
-                        <span class="text-sm px-2 py-1 rounded bg-blue-50 text-blue-900 font-medium">
-                          {area.name}
-                        </span>
-                      ))}
+                      {city.subAreas.map((area) =>
+                        area.link ? (
+                          <a
+                            href={area.link}
+                            class="relative z-10 text-sm px-2 py-1 rounded bg-blue-50 text-blue-900 font-medium hover:bg-blue-100 underline-offset-2 hover:underline"
+                          >
+                            {area.name}
+                          </a>
+                        ) : (
+                          <span class="text-sm px-2 py-1 rounded bg-blue-50 text-blue-900 font-medium">
+                            {area.name}
+                          </span>
+                        )
+                      )}
                     </div>
                   </div>
                 )}
@@ -157,7 +167,7 @@ const cityHubs = [
                   </svg>
                 </div>
               </div>
-            </a>
+            </div>
           ))
         }
       </div>
