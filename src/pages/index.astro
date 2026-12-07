@@ -588,14 +588,14 @@ import TrustBadges from "../components/TrustBadges.astro";
           ["Madison", "Huntsville", "Athens", "Decatur"].map((city) => {
             const citySlug = city.toLowerCase().replace(" ", "-") + "-al";
             const services = [
-              { name: "Drywall Repair", slug: "drywall-repair" },
-              { name: "Interior Painting", slug: "interior-painting" },
-              { name: "Exterior Painting", slug: "exterior-painting" },
-              { name: "Gutter Cleaning", slug: "gutter-cleaning" },
-              { name: "Gutter Installation", slug: "gutter-installation" },
-              { name: "Flooring Setup", slug: "flooring-installation" },
-              { name: "Garage Floor Coating", slug: "garage-floor-coating" },
-              { name: "Finish Carpentry", slug: "finish-carpentry" },
+              { name: "Drywall Repair", slug: "drywall-repair", hub: "drywall" },
+              { name: "Interior Painting", slug: "interior-painting", hub: "painting" },
+              { name: "Exterior Painting", slug: "exterior-painting", hub: "exterior-painting" },
+              { name: "Gutter Cleaning", slug: "gutter-cleaning", hub: "gutter-cleaning" },
+              { name: "Gutter Installation", slug: "gutter-installation", hub: "gutter-installation" },
+              { name: "Flooring Setup", slug: "flooring-installation", hub: "flooring" },
+              { name: "Garage Floor Coating", slug: "garage-floor-coating", hub: "garage-floor-coating" },
+              { name: "Finish Carpentry", slug: "finish-carpentry", hub: "finish-carpentry" },
             ];
 
             return (
@@ -628,7 +628,7 @@ import TrustBadges from "../components/TrustBadges.astro";
                   {services.map((s) => (
                     <li>
                       <a
-                        href={`/services/${s.slug}-${citySlug}`}
+                        href={`/services/${s.hub}`}
                         class="text-gray-600 hover:text-blue-600 font-medium group flex items-center gap-3 transition-colors"
                       >
                         <span class="w-1.5 h-1.5 rounded-full bg-orange-400 group-hover:scale-150 transition-transform" />
