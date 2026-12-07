@@ -9,56 +9,67 @@ export function getStaticPaths() {
             id: "drywall-repair",
             name: "Drywall Repair",
             shortDesc: "Professional drywall patching and repair",
+            detail: "holes, cracks, water-damaged patches and texture matched to your existing walls",
         },
         {
             id: "interior-painting",
             name: "Interior Painting",
             shortDesc: "High-quality interior painting services",
+            detail: "walls, ceilings, trim and doors with full prep, patching and clean lines",
         },
         {
             id: "exterior-painting",
             name: "Exterior Painting",
             shortDesc: "Durable exterior house painting",
+            detail: "pressure wash, scrape, prime and 2 coats on siding, trim and doors",
         },
         {
             id: "gutter-cleaning",
             name: "Gutter Cleaning",
             shortDesc: "Thorough gutter cleaning and maintenance",
+            detail: "full debris removal, downspouts flushed and a check for leaks or loose hangers",
         },
         {
             id: "gutter-installation",
             name: "Gutter Installation",
             shortDesc: "Seamless gutter and downspout installation",
+            detail: "seamless aluminum gutters custom-cut on site, with downspouts and guards",
         },
         {
             id: "flooring-installation",
             name: "Flooring Installation",
             shortDesc: "Expert hardwood, LVP, and laminate flooring installation",
+            detail: "LVP, laminate and hardwood with subfloor prep, transitions and trim",
         },
         {
             id: "garage-floor-coating",
             name: "Garage Floor Coating",
             shortDesc: "Professional epoxy and flake garage floor coating systems",
+            detail: "diamond-ground concrete with epoxy or polyaspartic flake coatings",
         },
         {
             id: "finish-carpentry",
             name: "Finish Carpentry",
             shortDesc: "Custom trim, crown molding, and woodwork",
+            detail: "crown molding, baseboards, wainscoting and built-ins, fitted and caulked",
         },
         {
             id: "fence-installation",
             name: "Fence Installation",
             shortDesc: "Wood fence installation and repair",
+            detail: "wood privacy and picket fences, plus leaning post and gate repair",
         },
         {
             id: "deck-repair",
             name: "Deck Repair",
             shortDesc: "Deck repair, staining, and building",
+            detail: "rotted boards, loose railings and stairs replaced, plus cleaning and staining",
         },
         {
             id: "pressure-washing",
             name: "Pressure Washing",
             shortDesc: "Pressure and soft washing for homes and hardscapes",
+            detail: "siding, driveways, decks and fences, with soft washing for delicate surfaces",
         },
     ];
     const cities = [
@@ -103,7 +114,7 @@ const { service, city, cityPath, fullCity } = Astro.props;
 const { slug } = Astro.params;
 
 const title = `${service.name} in ${city}, AL`;
-const description = `${service.shortDesc} in ${city}, AL. Licensed & insured. Free estimates, fast response. Call (256) 221-0373.`;
+const description = `${service.name} in ${city}, AL: ${service.detail}. Text a photo for a free estimate.`;
 
 // Cannibalization fix: for the four core cities we already have stronger,
 // hand-written service hub pages. Point these templated service+city pages'
